@@ -17,10 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -115,10 +112,11 @@ public class UserService
 
     // TODO : Add movies to user
     @Transactional(rollbackFor = Exception.class)
-    public UserEntity addMoviesToUser(Long userId, List<Long> movieIds)
+    public void addMoviesToUser(Long userId, String movieTitles)
     {
         UserEntity user = getUserById(userId);
-        return null;
+
+        user.setMovies(Arrays.stream(movieTitles.split(",")).toList());
     }
 
     public UserResponse userResponse(UserRequest request)
