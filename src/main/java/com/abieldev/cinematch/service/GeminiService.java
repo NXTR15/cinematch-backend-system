@@ -87,7 +87,6 @@ public class GeminiService
         return toBeAddedTitle;
     }
 
-    // TODO : How to read this?
     private String getTitle(String answer)
     {
         List<Map<String, Object>> answerList;
@@ -95,7 +94,7 @@ public class GeminiService
 
         try
         {
-            answerList = objectMapper.readValue(answer, new TypeReference<>() {});
+            answerList = objectMapper.readValue(answer, new TypeReference<List<Map<String, Object>>>() {});
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }

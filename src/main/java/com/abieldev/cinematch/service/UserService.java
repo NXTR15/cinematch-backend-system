@@ -14,6 +14,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,6 +28,7 @@ import java.util.*;
 public class UserService
 {
     private final UserRepository userRepository;
+    private final PasswordEncoder PasswordEncoder;
 
     @Transactional(rollbackFor = Exception.class)
     public UserEntity addUser(UserRequest request)
@@ -39,10 +41,11 @@ public class UserService
         UserEntity user = UserEntity.builder()
                 .name(request.getName())
                 .username(request.getUsername())
-                .password(request.getPassword())
+                .password(PasswordEncoder.encode(request.getPassword()))
                 .birthDate(request.getBirthDate())
                 .hobbies(request.getHobbies())
                 .personality(request.getPersonality())
+                .role(UserRole.USER)
                 .deleted(false)
                 .build();
 
