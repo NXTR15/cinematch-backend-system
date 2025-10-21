@@ -64,7 +64,12 @@ public class UserService
 
     public UserEntity getUserById(Long id)
     {
-        return userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        UserEntity user = userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        if(user.getDeleted() == true)
+        {
+            throw new ResourceNotFoundException("Sorry, the user you are looking for is deleted");
+        }
     }
 
     @Transactional(rollbackFor = Exception.class)
