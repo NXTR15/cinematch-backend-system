@@ -17,6 +17,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -50,6 +51,15 @@ public class FilmService
         Pageable pageable = PageRequest.of(Math.max(page -1, 0), size);
 
         return filmRepository.findAll(activeFilm, pageable);
+    }
+
+    public List<FilmEntity> getAllFilm()
+    {
+        Specification<FilmEntity> activeFilm = Specification.allOf(
+                FilmRepository.getSpecification(false)
+        );
+
+        return filmRepository.findAll(activeFilm);
     }
 
     public FilmEntity getFilmById(Long id)

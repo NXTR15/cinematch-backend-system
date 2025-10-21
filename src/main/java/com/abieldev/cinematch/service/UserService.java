@@ -113,6 +113,14 @@ public class UserService
         userRepository.saveAndFlush(user);
     }
 
+    // TODO : Add movies to user
+    @Transactional(rollbackFor = Exception.class)
+    public UserEntity addMoviesToUser(Long userId, List<Long> movieIds)
+    {
+        UserEntity user = getUserById(userId);
+        return null;
+    }
+
     public UserResponse userResponse(UserRequest request)
     {
 
