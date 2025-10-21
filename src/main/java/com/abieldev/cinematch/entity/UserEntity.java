@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.Calendar;
 import java.util.List;
 
 @Entity
@@ -20,8 +21,11 @@ public class UserEntity extends BaseEntity
     @Column(name = "password", nullable = false)
     private String password;
 
+    @Column(name = "username", nullable = false, unique = true)
+    private String username;
+
     @Column(name = "birth_date", nullable = false)
-    private LocalDateTime birthDate;
+    private String birthDate;
 
     @Column(name = "hobbies")
     private List<String> hobbies;
@@ -31,4 +35,7 @@ public class UserEntity extends BaseEntity
 
     @Column(name = "personality", columnDefinition = "TEXT")
     private String personality;
+
+    @Column(name = "deleted")
+    private Boolean deleted;
 }

@@ -2,6 +2,7 @@ package com.abieldev.cinematch.exceptions;
 
 import com.abieldev.responseutilwithglobalerrorspringjwt.ResponseUtil;
 import com.abieldev.responseutilwithglobalerrorspringjwt.exceptions.JwtAuthenticationException;
+import com.abieldev.responseutilwithglobalerrorspringjwt.exceptions.ResourceDuplicateException;
 import com.abieldev.responseutilwithglobalerrorspringjwt.exceptions.ResourceNotFoundException;
 import com.abieldev.responseutilwithglobalerrorspringjwt.model.ErrorResponse;
 import org.springframework.http.HttpStatus;
@@ -34,6 +35,16 @@ public class GlobalCustomException
         return ResponseUtil.buildErrorResponse(
                 HttpStatus.NOT_FOUND,
                 HttpStatus.NOT_FOUND.getReasonPhrase(),
+                List.of(e.getMessage())
+        );
+    }
+
+    @ExceptionHandler(ResourceDuplicateException.class)
+    public ResponseEntity<ErrorResponse> handlerResourceDuplication(ResourceDuplicateException e)
+    {
+        return ResponseUtil.buildErrorResponse(
+                HttpStatus.BAD_REQUEST,
+                HttpStatus.BAD_REQUEST.getReasonPhrase(),
                 List.of(e.getMessage())
         );
     }

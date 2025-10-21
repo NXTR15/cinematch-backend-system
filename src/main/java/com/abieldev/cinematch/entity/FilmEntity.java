@@ -22,4 +22,7 @@ public class FilmEntity extends BaseEntity
 
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
+
+    @Column(name = "deleted")
+    private Boolean deleted;
 }

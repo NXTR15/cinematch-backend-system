@@ -12,7 +12,7 @@ public class UserResponse
 {
     private Long id;
     private String name;
-    private LocalDateTime birthDate;
+    private String birthDate;
     private String personality;
     private List<String> hobbies;
     private List<String> movies;

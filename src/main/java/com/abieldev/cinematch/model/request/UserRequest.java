@@ -6,6 +6,7 @@ import lombok.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Calendar;
 import java.util.List;
 
 @Getter @Setter
@@ -20,10 +21,13 @@ public class UserRequest
     private String name;
 
     @NotBlank
+    private String username;
+
+    @NotBlank
     private String password;
 
     @NotBlank
-    private LocalDateTime birthDate;
+    private String birthDate;
 
     private String personality;
 
