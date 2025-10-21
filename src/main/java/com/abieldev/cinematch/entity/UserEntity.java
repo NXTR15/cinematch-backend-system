@@ -1,10 +1,10 @@
 package com.abieldev.cinematch.entity;
 
+import com.abieldev.cinematch.model.response.UserResponse;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
-import java.util.Calendar;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -38,4 +38,27 @@ public class UserEntity extends BaseEntity
 
     @Column(name = "deleted")
     private Boolean deleted;
+
+    // helper: StudentResponse mapper
+    public UserResponse toResponse()
+    {
+        return UserResponse.builder()
+                .id(getId())
+                .name(getName())
+                .birthDate(getBirthDate())
+                .personality(getPersonality())
+                .hobbies(new ArrayList<>(this.hobbies))
+                .movies(this.movies == null ? null : new ArrayList<>(this.movies))
+                .build();
+    }
+
+    public List<String> addToHobbies(String hobby)
+    {
+        if(this.hobbies == null)
+        {
+            this.hobbies = new ArrayList<>();
+        }
+        this.hobbies.add(hobby);
+        return hobbies;
+    }
 }

@@ -5,14 +5,22 @@ import com.abieldev.cinematch.model.request.UserRequest;
 import com.abieldev.cinematch.model.response.UserResponse;
 import com.abieldev.cinematch.repository.UserRepository;
 import com.abieldev.responseutilwithglobalerrorspringjwt.exceptions.ResourceDuplicateException;
+import com.abieldev.responseutilwithglobalerrorspringjwt.exceptions.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.catalina.User;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -41,6 +49,61 @@ public class UserService
                 .build();
 
         return userRepository.saveAndFlush(user);
+    }
+
+    public Page<UserEntity> getAllUsers(Integer page, Integer size)
+    {
+        Specification<UserEntity> activeUser = Specification.allOf(
+                UserRepository.getSpecification(false)
+        );
+
+        Pageable pageable = PageRequest.of(Math.max(page -1, 0), size);
+
+        return userRepository.findAll(activeUser, pageable);
+    }
+
+    public UserEntity getUserById(Long id)
+    {
+        return userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("User not found"));
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public UserEntity updateUser(Long id, Map<String, Object> payload)
+    {
+        UserEntity user = getUserById(id);
+
+        payload.forEach((key, value) -> {
+            switch (key)
+            {
+                case "name":
+                    user.setName((String) value);
+                    break;
+                case "birthDate":
+                    user.setBirthDate((String) value);
+                    break;
+                case "password":
+                    user.setPassword((String) value);
+                    break;
+                case "personality":
+                    user.setPersonality((String) value);
+                    break;
+                case "hobbies":
+                    user.setHobbies(user.addToHobbies((String) value));
+                    break;
+                default:
+                    throw new ResourceNotFoundException("Sorry, the field " + key + " is not supported");
+            }
+        });
+
+        return userRepository.saveAndFlush(user);
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public void deleteUser(Long id)
+    {
+        UserEntity user = getUserById(id);
+        user.setDeleted(true);
+        userRepository.saveAndFlush(user);
     }
 
     public UserResponse userResponse(UserRequest request)
