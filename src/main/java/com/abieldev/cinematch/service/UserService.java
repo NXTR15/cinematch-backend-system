@@ -70,6 +70,8 @@ public class UserService
         {
             throw new ResourceNotFoundException("Sorry, the user you are looking for is deleted");
         }
+
+        return user;
     }
 
     @Transactional(rollbackFor = Exception.class)
