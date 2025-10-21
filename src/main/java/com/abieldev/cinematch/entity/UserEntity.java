@@ -36,6 +36,10 @@ public class UserEntity extends BaseEntity
     @Column(name = "personality", columnDefinition = "TEXT")
     private String personality;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role")
+    private UserRole role;
+
     @Column(name = "deleted")
     private Boolean deleted;
 
@@ -47,7 +51,7 @@ public class UserEntity extends BaseEntity
                 .name(getName())
                 .birthDate(getBirthDate())
                 .personality(getPersonality())
-                .hobbies(new ArrayList<>(this.hobbies))
+                .hobbies(this.hobbies == null ? null : new ArrayList<>(this.hobbies))
                 .movies(this.movies == null ? null : new ArrayList<>(this.movies))
                 .build();
     }

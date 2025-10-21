@@ -1,6 +1,7 @@
 package com.abieldev.cinematch.service;
 
 import com.abieldev.cinematch.entity.UserEntity;
+import com.abieldev.cinematch.entity.UserRole;
 import com.abieldev.cinematch.model.request.UserRequest;
 import com.abieldev.cinematch.model.response.UserResponse;
 import com.abieldev.cinematch.repository.UserRepository;
@@ -93,6 +94,9 @@ public class UserService
                     break;
                 case "hobbies":
                     user.setHobbies(user.addToHobbies((String) value));
+                    break;
+                case "role":
+                    user.setRole(value == null ? null : UserRole.valueOf((String) value));
                     break;
                 default:
                     throw new ResourceNotFoundException("Sorry, the field " + key + " is not supported");

@@ -3,6 +3,7 @@ package com.abieldev.cinematch.service;
 import com.abieldev.cinematch.entity.FilmEntity;
 import com.abieldev.cinematch.entity.GenreEnum;
 import com.abieldev.cinematch.entity.UserEntity;
+import com.abieldev.cinematch.entity.UserRole;
 import com.abieldev.cinematch.model.request.FilmRequest;
 import com.abieldev.cinematch.model.response.FilmResponse;
 import com.abieldev.cinematch.repository.FilmRepository;
@@ -86,7 +87,7 @@ public class FilmService
                     film.setTitle((String) value);
                     break;
                 case "genre":
-                    film.setGenre((GenreEnum) value);
+                    film.setGenre(value == null ? null : GenreEnum.valueOf((String) value));
                     break;
                 case "year":
                     film.setYear((Integer) value);
