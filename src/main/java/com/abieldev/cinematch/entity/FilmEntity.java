@@ -1,7 +1,11 @@
 package com.abieldev.cinematch.entity;
 
+import com.abieldev.cinematch.model.response.FilmResponse;
+import com.abieldev.cinematch.model.response.UserResponse;
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.ArrayList;
 
 @Entity
 @Table(name = "films")
@@ -25,4 +29,14 @@ public class FilmEntity extends BaseEntity
 
     @Column(name = "deleted")
     private Boolean deleted;
+
+    public FilmResponse toResponse()
+    {
+        return FilmResponse.builder()
+                .id(getId())
+                .title(getTitle())
+                .genre(getGenre())
+                .year(getYear())
+                .build();
+    }
 }
