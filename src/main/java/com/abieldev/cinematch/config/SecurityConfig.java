@@ -40,17 +40,17 @@ public class SecurityConfig
                 )
                 .authorizeHttpRequests(auth -> auth
                         // Allow all requests for /api/v1/auth
-                        .requestMatchers(HttpMethod.POST, "/api/v1/users/**", "/api/v1/films/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/users/**", "/api/v1/films/**").permitAll()
-                        .requestMatchers(HttpMethod.PATCH, "/api/v1/users/**", "/api/v1/films/**").permitAll()
-                        .requestMatchers(HttpMethod.PUT, "/api/v1/users/**", "/api/v1/films/**").permitAll()
-                        .requestMatchers(HttpMethod.DELETE, "/api/v1/users/**", "/api/v1/films/**").permitAll()
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/v1/users/**",
+                                "/api/v1/films/**",
+                                "/api/v1/gemini/**"
+                        ).permitAll()
                         // Allow all requests for swagger-ui and v3/api-docs
                         .requestMatchers("/swagger-ui/**", "v3/api-docs/**").permitAll()
                         // Only admins can create new students
                         //.requestMatchers(HttpMethod.POST, "/api/v1/students").hasAnyRole("ADMIN")
                         // Any other request must be authenticated
-                        .anyRequest().authenticated()
+                        .anyRequest().permitAll()
                 );
 
         // Build the filter chain
