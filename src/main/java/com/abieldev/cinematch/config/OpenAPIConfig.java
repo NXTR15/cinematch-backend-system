@@ -15,7 +15,7 @@ import org.springframework.context.annotation.Configuration;
  */
 @OpenAPIDefinition(
         info = @Info(
-                title = "Student Pathfinder API",
+                title = "CineMatch API",
                 version = "1.0",
                 contact = @io.swagger.v3.oas.annotations.info.Contact(
                         name = "Enigma Camp",
