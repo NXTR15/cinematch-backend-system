@@ -1,0 +1,51 @@
+# Services (All data here, container, network, volume is automatically created)
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cinematch-backend
+    # This app depends on postgres database
+    depends_on:
+      - database
+    env_file:
+      - .env
+    environment:
+      - SERVER_PORT=${SERVER_PORT}
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+      - JWT_ISSUER=${JWT_ISSUER}
+      - JWT_EXPIRATION=${JWT_EXPIRATION}
+      - JWT_REFRESH_EXPIRATION=${JWT_REFRESH_EXPIRATION}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - EXTERNAL_URL=${EXTERNAL_URL}
+      - EXTERNAL-API-KEY=${EXTERNAL-API-KEY}
+    ports:
+      - "${SERVER_PORT}:${SERVER_PORT}"
+    networks:
+      - cinematch-network
+
+  database:
+    image: postgres:alpine
+    container_name: postgres_db
+    restart: always
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
+    ports:
+      - "2100:5432"
+    volumes:
+      - cinematch-volume:/var/lib/postgresql/data
+    networks:
+      - cinematch-network
+
+volumes:
+  cinematch-volume:
+
+networks:
+  cinematch-network:
